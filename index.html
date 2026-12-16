@@ -386,13 +386,13 @@ section{padding:96px 0 20px}
           <div class="meta"><span><b>Integrações:</b> Telegram, API do Claude, Oracle Cloud</span><span><b>Repositório:</b> ainda não publicado</span></div>
         </div>
       </article>
-      <article class="proj rv" style="--d:.08s" data-stack="Python, Kotlin, Jetpack Compose">
-        <div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 6h4M9 11h6M9 15h4"/></svg></div>
+      <article class="proj rv" style="--d:.08s" data-stack="Kotlin, Jetpack Compose, Material 3, WorkManager, NotificationListenerService, GitHub Actions">
+        <div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></div>
         <div>
-          <span class="st">Protótipo</span>
-          <h3>Resumo do Dia</h3>
-          <p>App mobile que reúne, no fim do dia, um resumo dos e-mails, mensagens e notificações importantes, num app próprio em vez de um chat.</p>
-          <div class="meta"><span><b>Tecnologias:</b> Python, Kotlin com Jetpack Compose, APIs do Gmail, Google Calendar e Claude</span><span><b>Repositório:</b> ainda não publicado</span></div>
+          <span class="st ok">Pronto</span>
+          <h3>Dusk · O resumo do seu dia, ao anoitecer</h3>
+          <p>App Android que junta as notificações importantes do dia e, por volta das 21h, entrega um resumo curto: quem mandou mensagem, os e-mails que chegaram e a agenda de amanhã. Tudo fica no celular, sem servidor, conta ou internet.</p>
+          <div class="meta"><span><b>Tecnologias:</b> Kotlin, Jetpack Compose com Material 3, WorkManager, NotificationListenerService, GitHub Actions</span><span><b>Repositório:</b> privado por enquanto</span></div>
         </div>
       </article>
     </div>
@@ -635,7 +635,7 @@ function adicionar(termo,novo){
 }
 document.querySelectorAll('.proj[data-stack]').forEach(c=>c.dataset.stack.split(',').forEach(t=>adicionar(t)));
 /* repositórios públicos com um arquivo portfolio.json (ou o tópico "portfolio") que ainda não estão na página viram cards novos */
-const conhecidos=new Set(Object.values(APPS).map(a=>a.repo));
+const conhecidos=new Set([...Object.values(APPS).map(a=>a.repo),'resumo-do-dia']);
 function cardDoGitHub(r){
   const j=r.json||{};
   const nome=j.nome||r.name.replace(/-app$/,'').replace(/[-_]/g,' ').replace(/^./,c=>c.toUpperCase());
